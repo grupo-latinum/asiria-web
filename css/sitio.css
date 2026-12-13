@@ -403,3 +403,10 @@ body{font-weight:400}
   .producto-card__info p{font-size:.85rem}
   .producto-card .mini-chat p{font-size:.68rem;padding:.45rem .6rem}
 }
+
+/* Señales de confianza en el llamado final */
+.confianza{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 1.6rem;margin:-.6rem auto 2rem;max-width:52rem}
+.confianza li{display:flex;align-items:center;gap:.5rem;font-size:.95rem;color:var(--sobre-oscuro-suave);text-align:left}
+.confianza b{color:#fff;font-weight:600}
+.confianza svg{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:var(--cobre);color:var(--navy-2)}
+html[data-contrast="on"] .confianza li{color:#fff}

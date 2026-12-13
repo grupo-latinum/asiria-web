@@ -301,7 +301,7 @@
     const esDelivery = /delivery|domicilio/i.test(entrega);
     $('#campo-direccion').hidden = !esDelivery;
 
-    const partes = [`${datos.demo ? '[EJEMPLO] ' : ''}Hola ${datos.negocio} 👋, quiero hacer este pedido:`, ''];
+    const partes = [`${datos.demo ? '[DEMO] ' : ''}Hola ${datos.negocio} 👋, quiero hacer este pedido:`, ''];
     lineas.forEach(({ p, c }) => partes.push(`• ${c} × ${p.nombre} — ${dinero(c * p.precio)}`));
     partes.push('', `*Total: ${dinero(total)}*`);
     if (entrega) partes.push(`Entrega: ${entrega}`);
