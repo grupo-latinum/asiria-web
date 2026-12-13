@@ -99,3 +99,10 @@ legend{font-size:14px;font-weight:600;margin-bottom:6px}
 .pie a{color:#1a2558;font-weight:700}
 
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Portada opcional del negocio (campo "portada" en datos.json) */
+.cabecera.con-portada{padding-top:0}
+.portada{display:block;width:calc(100% + 32px);max-width:none;margin:0 -16px 18px;height:clamp(150px,42vw,280px);object-fit:cover;object-position:center 40%}
+.con-portada .logo-negocio{width:76px;height:76px;margin-top:-58px;border:3px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.3);border-radius:20px}
+.con-portada .envoltura:first-of-type{align-items:flex-start}
+.pie--creditos{font-size:12px}

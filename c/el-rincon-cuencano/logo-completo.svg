@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="El Rincón Cuencano · Sabor cuencano en La Ronda, Quito">
+<defs>
+ <path id="arribaArco" d="M70 200a130 130 0 0 1 260 0"/>
+ <path id="abajoArco" d="M62 200a138 138 0 0 0 276 0"/>
+</defs>
+<circle cx="200" cy="200" r="192" fill="#9e1b22"/>
+<circle cx="200" cy="200" r="180" fill="none" stroke="#c9a24a" stroke-width="3"/>
+<circle cx="200" cy="200" r="112" fill="#fbf3e2"/>
+<circle cx="200" cy="200" r="112" fill="none" stroke="#c9a24a" stroke-width="3"/>
+<text font-family="Georgia,'Times New Roman',serif" font-size="30" font-weight="700" letter-spacing="3" fill="#fbf3e2"><textPath href="#arribaArco" startOffset="50%" text-anchor="middle">EL RINCÓN CUENCANO</textPath></text>
+<text font-family="Georgia,'Times New Roman',serif" font-size="17" letter-spacing="4" fill="#f3d9a6"><textPath href="#abajoArco" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">LA RONDA · QUITO</textPath></text>
+<circle cx="76" cy="214" r="4" fill="#c9a24a"/><circle cx="324" cy="214" r="4" fill="#c9a24a"/>
+<g transform="translate(200,214) scale(1.15)"><g fill="none" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round" opacity=".9"><path d="M-26-62c-8-9 6-14-2-24"/><path d="M26-62c8-9-6-14 2-24"/></g><rect x="-2" y="-78" width="4" height="14" rx="1" fill="#c9a24a"/><rect x="-6.5" y="-73.5" width="13" height="4" rx="1" fill="#c9a24a"/><rect x="-6" y="-64" width="12" height="8" rx="2" fill="#f3e6c6" stroke="#2b5fa8" stroke-width="2"/><path d="M-38-14C-38-40-20-56 0-56S38-40 38-14Z" fill="#2b5fa8"/><g stroke="#8fb3e6" stroke-width="2" fill="none" opacity=".9"><path d="M0-56V-14"/><path d="M-19-52C-25-40-27-27-27-14"/><path d="M19-52C25-40 27-27 27-14"/><path d="M-36-26H36" opacity=".6"/><path d="M-30-40H30" opacity=".5"/></g><path d="M-14-50C-22-44-26-34-27-24" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".45"/><rect x="-44" y="-16" width="88" height="8" rx="4" fill="#c9a24a"/><path d="M-48-8H48C52 18 40 42 0 46-40 42-52 18-48-8Z" fill="#b5532a"/><path d="M-48-8H48c1 6 1 11 0 16H-48c-1-5-1-10 0-16Z" fill="#9b4422"/><path d="M-36 14c4 14 16 22 30 24" stroke="#e08a5c" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/><path d="M-48 4c-14 0-16 16-4 18" stroke="#9b4422" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M48 4c14 0 16 16 4 18" stroke="#9b4422" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-38 22h12l4-5 4 5h12l4-5 4 5h12l4-5 4 5h12" stroke="#f3d9a6" stroke-width="2.4" fill="none" stroke-linejoin="round"/></g>
+</svg>

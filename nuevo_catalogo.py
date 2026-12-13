@@ -8,12 +8,11 @@ Luego solo editas datos.json y pones las fotos del cliente en fotos/.
 """
 import json
 import re
-import shutil
 import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).parent
-PLANTILLA = RAIZ / 'c' / 'sabores-del-norte'
+PLANTILLA = RAIZ / 'c' / 'el-rincon-cuencano'
 
 
 def main():
@@ -30,7 +29,10 @@ def main():
         sys.exit(1)
 
     (destino / 'fotos').mkdir(parents=True)
-    shutil.copy(PLANTILLA / 'index.html', destino / 'index.html')
+    # La página base es la del demo, sin la línea de créditos de fotos del demo
+    base = (PLANTILLA / 'index.html').read_text(encoding='utf-8')
+    base = '\n'.join(l for l in base.split('\n') if 'pie--creditos' not in l)
+    (destino / 'index.html').write_text(base, encoding='utf-8')
     datos = {
         'negocio': 'Nombre del negocio',
         'descripcion': 'Qué vende, en una línea',

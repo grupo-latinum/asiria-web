@@ -305,3 +305,62 @@ html[data-contrast="on"] .compara td:nth-child(3){background:#fff}
   .compara td{border:0;padding:.6rem 1.1rem}
   .compara td::after{content:attr(data-col);display:block;margin-top:.15rem;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
 }
+
+/* ===== Lo que hacemos (vitrina de productos) ===== */
+.productos{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.producto-card{display:flex;flex-direction:column;border-radius:var(--radio);background:#fff;border:1px solid var(--linea);overflow:hidden;box-shadow:0 26px 50px -38px rgba(18,26,64,.55);transition:transform .25s var(--ease),box-shadow .25s}
+.producto-card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -34px rgba(18,26,64,.6)}
+.producto-card--destacado{grid-column:1/-1;flex-direction:row;border:2px solid var(--cobre)}
+.marco{position:relative;height:260px;overflow:hidden;background:linear-gradient(160deg,var(--navy-2),var(--navy));display:grid;place-items:center;padding:1.4rem 1.4rem 0}
+.marco img{width:100%;max-width:300px;height:100%;object-fit:cover;object-position:top;border-radius:14px 14px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.marco--telefono{flex:0 0 42%;height:auto;min-height:340px;padding:1.6rem 1.6rem 0}
+.marco--telefono img{max-width:250px;border-radius:26px 26px 0 0;border:8px solid #0b0f1f;border-bottom:0}
+.marco--asistente{background:linear-gradient(160deg,#0f5e4f,#075e54);padding:1.4rem}
+.mini-chat{position:relative;width:100%;max-width:320px;display:grid;gap:.55rem;font-size:.85rem;line-height:1.45}
+.mini-chat p{padding:.6rem .8rem;border-radius:12px;max-width:85%}
+.mini-chat__cliente{justify-self:end;background:#dcf8c6;color:#111;border-top-right-radius:0}
+.mini-chat__bot{background:#fff;color:#111;border-top-left-radius:0}
+.mini-chat__tag{position:absolute;top:-.6rem;left:0;padding:.15rem .55rem;border-radius:999px;background:var(--cobre);color:var(--navy-2);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.producto-card__info{display:flex;flex-direction:column;gap:.6rem;padding:1.4rem 1.5rem 1.6rem;flex:1}
+.producto-card--destacado .producto-card__info{justify-content:center;padding:2rem}
+.producto-card__tipo{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#a4541a}
+.producto-card h3{font-size:1.3rem;color:var(--tinta);line-height:1.2}
+.producto-card--destacado h3{font-size:1.7rem}
+.producto-card__info>p:not(.producto-card__tipo){color:var(--suave);font-size:.95rem}
+.etiquetas{display:flex;flex-wrap:wrap;gap:.4rem}
+.etiquetas li{padding:.3rem .7rem;border-radius:999px;background:var(--tinte);border:1px solid var(--linea);font-size:.78rem;font-weight:700;color:var(--tinta)}
+.producto-card__acciones{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:.4rem}
+.enlace-flecha{display:inline-flex;align-items:center;gap:.4rem;margin-top:auto;min-height:44px;font-weight:800;color:var(--navy);text-decoration:none}
+.producto-card__acciones .enlace-flecha{margin-top:0}
+.enlace-flecha svg{width:18px;height:18px;transition:transform .2s}
+.enlace-flecha:hover svg{transform:translateX(4px)}
+.enlace-flecha--claro{color:var(--cobre-claro)}
+html[data-contrast="on"] .producto-card__tipo{color:#000}
+
+/* ===== Precio promocional ===== */
+.promo{display:grid;grid-template-columns:1.3fr 1fr;border-radius:28px;overflow:hidden;background:#fff;color:var(--texto);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.promo__texto{padding:clamp(1.6rem,1.2rem + 2vw,2.6rem)}
+.promo__cinta{display:inline-block;padding:.35rem .9rem;border-radius:999px;background:var(--cobre);color:var(--navy-2);font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:1rem}
+.promo h3{font-size:clamp(1.35rem,1.1rem + 1vw,1.8rem);color:var(--tinta);line-height:1.2;margin-bottom:1.3rem}
+.promo .lista-check{font-size:.98rem}
+.promo .lista-check li{align-items:flex-start}
+.promo .lista-check svg{background:var(--cobre);color:var(--navy-2);margin-top:.1rem}
+.promo__precio{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.8rem;padding:2rem 1.6rem;background:radial-gradient(300px 220px at 50% 0%,rgba(217,130,59,.35),transparent 70%),linear-gradient(160deg,var(--navy),var(--navy-3));color:#fff}
+.promo__desde{font-weight:700;color:var(--sobre-oscuro-suave);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+.promo__monto{font-size:clamp(4rem,3rem + 4vw,5.6rem);font-weight:900;line-height:1;letter-spacing:-.04em}
+.promo__monto span{font-size:.38em;vertical-align:.95em;margin-right:.15em;color:var(--cobre-claro)}
+.promo__nota{font-size:.82rem;color:var(--sobre-oscuro-suave);max-width:22rem}
+.planes-extra{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.4rem}
+.plan-mini{display:flex;flex-direction:column;gap:.5rem;padding:1.4rem 1.5rem;border-radius:20px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
+.plan-mini h3{color:#fff;font-size:1.15rem}
+.plan-mini p{font-size:.93rem}
+html[data-contrast="on"] .promo__precio{background:#000}
+html[data-contrast="on"] .plan-mini{border:2px solid #fff}
+
+@media (max-width:980px){
+  .productos{grid-template-columns:1fr}
+  .producto-card--destacado{flex-direction:column}
+  .marco--telefono{min-height:0;height:320px}
+  .promo{grid-template-columns:1fr}
+  .planes-extra{grid-template-columns:1fr}
+}

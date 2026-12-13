@@ -68,6 +68,12 @@
     }
     // Plan Pro: "firma": false oculta "Hecho por Asiria" (catálogo de marca blanca)
     if (datos.firma === false) $('#firma').hidden = true;
+    // Imagen de portada opcional ("portada" en datos.json), encima del nombre
+    if (datos.portada) {
+      const cab = $('.cabecera');
+      cab.classList.add('con-portada');
+      cab.prepend(el('img', { className: 'portada', src: datos.portada, alt: datos.portadaAlt || '', width: 1200, height: 560 }));
+    }
     const logo = $('#logo-negocio');
     if (datos.logo) logo.append(el('img', { src: datos.logo, alt: '' }));
     else logo.textContent = datos.negocio.trim().charAt(0).toUpperCase();

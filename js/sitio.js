@@ -53,7 +53,7 @@
     // ===== Palabra que cambia en la portada =====
     const palabra = document.getElementById('rubro');
     if (palabra) {
-      const rubros = ['restaurantes', 'pastelerías', 'cafeterías', 'bodegas', 'boutiques', 'ferreterías', 'florerías'];
+      const rubros = ['restaurantes', 'picanterías', 'juguerías', 'pastelerías', 'bodegas', 'boutiques', 'ferreterías'];
       let i = 0;
       setInterval(() => {
         if (quieto() || document.hidden) return;
@@ -74,8 +74,8 @@
       restaurante: {
         icono: '🍽️',
         texto: 'Tu carta con fotos y precios. El cliente arma su pedido para delivery o recojo, con sus indicaciones.',
-        items: ['2 × Arroz con pato — S/ 76.00', '1 × Ceviche de mero — S/ 42.00', '2 × Chicha morada — S/ 16.00'],
-        total: 'S/ 134.00', datos: ['Entrega: Delivery', 'Dirección: Av. Balta 123', 'Notas: sin ají, por favor']
+        items: ['2 × Chorizo cuencano — $ 12.00', '1 × Mote sucio — $ 4.50', '3 × Canelazo tradicional — $ 9.00'],
+        total: '$ 25.50', datos: ['Entrega: En el local', 'Notas: mesa para 3, cerca de la música']
       },
       pasteleria: {
         icono: '🎂',
