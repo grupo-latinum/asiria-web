@@ -5,55 +5,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catálogo</title>
 <meta name="description" content="Catálogo digital con pedido directo por WhatsApp.">
-<meta name="theme-color" content="#2a1d17">
+<meta name="theme-color" content="#16100d">
 <link rel="icon" href="/img/asiria-favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../catalogo.css?v=5">
-<script src="../catalogo.js?v=5" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../catalogo.css?v=7">
+<script src="../catalogo.js?v=7" defer></script>
 </head>
 <body>
-<a class="saltar" href="#contenido">Saltar a los productos</a>
+<a class="saltar" href="#menu">Saltar al menú</a>
 
-<header class="portada" id="portada">
-  <p class="aviso-demo" id="aviso-demo" hidden>Ejemplo creado por Asiria · <a href="https://wa.me/51958736378?text=Hola%20Asiria%2C%20quiero%20mi%20cat%C3%A1logo%20digital">Quiero uno</a></p>
-  <div class="portada__contenido envoltura">
-    <div class="logo-negocio" id="logo-negocio" aria-hidden="true"></div>
-    <h1 id="nombre-negocio">Cargando…</h1>
-    <p class="lema" id="descripcion-negocio"></p>
-    <ul class="datos-negocio" id="datos-negocio"></ul>
+<p class="aviso-demo" id="aviso-demo" hidden>Ejemplo creado por Asiria · <a href="https://wa.me/51958736378?text=Hola%20Asiria%2C%20quiero%20mi%20cat%C3%A1logo%20digital">Quiero uno para mi negocio</a></p>
+
+<header class="barra" id="barra">
+  <div class="envoltura barra__fila">
+    <a class="marca" href="#inicio"><span class="logo-negocio" id="logo-negocio" aria-hidden="true"></span><span id="marca-nombre"></span></a>
+    <nav class="barra__menu" id="barra-menu" aria-label="Secciones"></nav>
+    <a class="btn btn--marca btn--chico" href="#menu">Pedir ahora</a>
   </div>
 </header>
 
-<div class="herramientas">
-  <div class="envoltura">
-    <div class="buscador">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <label class="oculto" for="buscador">Buscar productos</label>
-      <input id="buscador" type="search" placeholder="¿Qué se te antoja?" autocomplete="off">
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero__contenido envoltura">
+      <p class="etiqueta" id="hero-etiqueta"></p>
+      <h1 id="nombre-negocio">Cargando…</h1>
+      <p class="hero__bajada" id="descripcion-negocio"></p>
+      <div class="hero__botones">
+        <a class="btn btn--marca" href="#menu">Ver el menú</a>
+        <a class="btn btn--linea" id="hero-wa" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Escríbenos
+        </a>
+      </div>
+      <ul class="hero__datos" id="datos-negocio"></ul>
     </div>
-    <nav class="chips" id="chips" aria-label="Categorías"></nav>
-  </div>
-</div>
-
-<main id="contenido" class="envoltura" tabindex="-1">
-  <section class="destacados" id="destacados" aria-labelledby="t-destacados" hidden>
-    <h2 id="t-destacados">Los favoritos de la casa</h2>
-    <div class="carrusel" id="carrusel"></div>
   </section>
-  <div id="productos"></div>
+
+  <section class="seccion" id="favoritos" aria-labelledby="t-favoritos" hidden>
+    <div class="envoltura">
+      <p class="sobretitulo">Los más pedidos</p>
+      <h2 id="t-favoritos">Favoritos de la casa</h2>
+      <div class="favoritos" id="carrusel"></div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--menu" id="menu" aria-labelledby="t-menu" tabindex="-1">
+    <div class="envoltura">
+      <div class="menu-cab">
+        <div>
+          <p class="sobretitulo">Menú completo</p>
+          <h2 id="t-menu">Arma tu pedido</h2>
+        </div>
+        <p class="menu-cab__ayuda">Toca <b>+</b> en lo que se te antoje y envía tu pedido listo por WhatsApp.</p>
+      </div>
+      <div class="herramientas">
+        <nav class="chips" id="chips" aria-label="Categorías del menú"></nav>
+        <div class="buscador">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <label class="oculto" for="buscador">Buscar en el menú</label>
+          <input id="buscador" type="search" placeholder="Buscar en el menú" autocomplete="off">
+        </div>
+      </div>
+      <div id="productos"></div>
+    </div>
+  </section>
+
+  <section class="seccion" id="historia" aria-labelledby="t-historia" hidden>
+    <div class="envoltura historia">
+      <img class="historia__foto" id="historia-foto" alt="" loading="lazy" width="1000" height="694">
+      <div>
+        <p class="sobretitulo" id="historia-etiqueta"></p>
+        <h2 id="t-historia"></h2>
+        <div id="historia-texto"></div>
+        <dl class="cifras" id="historia-cifras"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--menu" id="visita" aria-labelledby="t-visita" hidden>
+    <div class="envoltura">
+      <p class="sobretitulo">Visítanos</p>
+      <h2 id="t-visita"></h2>
+      <div class="visita">
+        <div class="visita__dato"><h3>Dirección</h3><p id="visita-direccion"></p></div>
+        <div class="visita__dato"><h3>Horario</h3><ul id="visita-horario"></ul></div>
+        <div class="visita__dato"><h3>Pedidos</h3><p>Por este catálogo o por WhatsApp.</p></div>
+        <a class="btn btn--linea" id="visita-mapa" href="#" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cierre" id="cierre" hidden>
+    <div class="envoltura">
+      <h2 id="cierre-titulo"></h2>
+      <p id="cierre-texto"></p>
+      <a class="btn btn--marca" href="#menu">Armar mi pedido</a>
+    </div>
+  </section>
 </main>
 
-<footer class="envoltura pie">
-  <p class="pie--creditos">Fotos de los platos y de La Ronda: Wikimedia Commons, con licencias Creative Commons. <a href="creditos.html">Ver créditos</a></p>
-  <p id="firma">Catálogo digital hecho con cariño por <a href="/">Asiria</a></p>
+<footer class="pie">
+  <div class="envoltura">
+    <p class="pie--creditos">Fotos: Wikimedia Commons, con licencias Creative Commons. <a href="creditos.html">Ver créditos</a></p>
+    <p id="firma">Catálogo digital hecho con cariño por <a href="/">Asiria</a></p>
+  </div>
 </footer>
 
 <div class="barra-pedido">
   <button type="button" id="ver-pedido" disabled>
     <span class="barra-pedido__cuenta" id="barra-cuenta">0</span>
-    <span id="barra-texto">Ver mi pedido</span>
+    <span>Ver mi pedido</span>
     <span id="barra-total"></span>
   </button>
 </div>
@@ -81,11 +143,15 @@
       <textarea id="notas" rows="2" placeholder="Ej.: el canelazo sin trago, somos 4"></textarea>
     </label>
     <a class="enviar" id="enviar" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
       Enviar pedido por WhatsApp
     </a>
     <p class="nota">Se abrirá WhatsApp con tu pedido listo. Solo presiona enviar.</p>
   </div>
 </dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol>
+</svg>
 </body>
 </html>

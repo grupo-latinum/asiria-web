@@ -1,19 +1,64 @@
 {
   "negocio": "El Rincón Cuencano",
-  "descripcion": "Sabor cuencano, canelazo y música en vivo en La Ronda",
+  "etiqueta": "La Ronda · Quito · Desde 2009",
+  "titular": "Sabor cuencano en el corazón de La Ronda",
+  "titularAcento": "sabor cuencano",
+  "descripcion": "Chorizo cuencano, mote sucio, fritada y el canelazo de siempre. Ven a disfrutar con música en vivo o pide para llevar.",
   "whatsapp": "51958736378",
-  "color": "#9e1b22",
+  "color": "#b3242b",
+  "acento": "#e3b04b",
   "moneda": "$",
   "logo": "logo.webp",
   "portada": "portada-1600.webp",
   "portadaMovil": "portada-900.webp",
-  "portadaAlt": "La calle La Ronda, en el Centro Histórico de Quito, al anochecer",
-  "logoPortada": "logo-portada.webp",
-  "horario": "Lun a sáb · desde las 18:00",
+  "portadaAlt": "La calle La Ronda de noche, vista desde su arco de piedra, con faroles encendidos",
+  "horario": "Lun a jue 18:00 a 24:00 · Vie y sáb 18:00 a 02:00",
+  "horarioCorto": "Desde las 18:00",
   "direccion": "La Ronda, Centro Histórico de Quito",
-  "entrega": "Para llevar o para disfrutar aquí",
+  "entrega": "En el local y para llevar",
+  "opcionesEntrega": [
+    "Para llevar",
+    "Para comer en el local"
+  ],
   "demo": true,
   "firma": true,
+  "historia": {
+    "etiqueta": "Nuestra historia",
+    "titulo": "Un rincón de Cuenca en el corazón de Quito",
+    "parrafos": [
+      "Abrimos en marzo de 2009 en La Ronda, empezando con el canelazo tradicional. La gente de Cuenca nos encontró enseguida, y pronto la carta se llenó de los sabores de casa: el chorizo cuencano con papas, choclo y queso, el mote sucio, el mote pillo y una fritada muy especial.",
+      "También fuimos de los primeros en traer música en vivo a La Ronda: música nacional y baladas, para disfrutar en familia y con los amigos."
+    ],
+    "foto": "historia.webp",
+    "fotoAlt": "Calle La Ronda al anochecer, con sus casas coloniales amarillas y faroles",
+    "cifras": [
+      [
+        "2009",
+        "abrimos en La Ronda"
+      ],
+      [
+        "Cuenca",
+        "el sabor de origen"
+      ],
+      [
+        "En vivo",
+        "música nacional"
+      ]
+    ]
+  },
+  "visita": {
+    "titulo": "Te esperamos en La Ronda",
+    "direccion": "Morales Oe3-75 y Venezuela, La Ronda, Centro Histórico de Quito",
+    "horarios": [
+      "Lunes a jueves: 18:00 a 24:00",
+      "Viernes y sábado: 18:00 a 02:00"
+    ],
+    "mapa": "https://www.openstreetmap.org/search?query=La%20Ronda%2C%20Quito"
+  },
+  "cierre": {
+    "titulo": "¿Con antojo de algo cuencano?",
+    "texto": "Arma tu pedido y te lo dejamos listo, para llevar o para disfrutar aquí con música en vivo."
+  },
   "categorias": [
     {
       "nombre": "De la casa",
@@ -112,9 +157,5 @@
         }
       ]
     }
-  ],
-  "opcionesEntrega": [
-    "Para llevar",
-    "Para comer en el local"
   ]
 }
