@@ -43,17 +43,19 @@ def main():
         'horario': 'Lun a sáb · 9:00 a 18:00',
         'direccion': 'Chiclayo',
         'entrega': 'Delivery y recojo',
+        'opcionesEntrega': ['Recojo en local', 'Delivery'],
         'demo': False,
         'firma': True,
         'categorias': [
             {'nombre': 'Categoría 1', 'productos': [
-                {'nombre': 'Producto', 'descripcion': 'Descripción corta', 'precio': 10, 'foto': 'fotos/producto.jpg'}
+                {'nombre': 'Producto', 'descripcion': 'Descripción corta', 'precio': 10, 'foto': 'fotos/producto.webp', 'destacado': True}
             ]}
         ]
     }
     (destino / 'datos.json').write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding='utf-8')
     print(f'Listo: {destino}')
-    print('Ahora edita datos.json y copia las fotos del cliente en la carpeta fotos/.')
+    print('Ahora edita datos.json y prepara las fotos con:')
+    print(f'  python preparar_fotos.py carpeta_con_fotos_originales {destino / "fotos"}')
 
 
 if __name__ == '__main__':

@@ -1,45 +1,120 @@
 {
   "negocio": "El Rincón Cuencano",
-  "descripcion": "Sabor cuencano y música en vivo en La Ronda",
+  "descripcion": "Sabor cuencano, canelazo y música en vivo en La Ronda",
   "whatsapp": "51958736378",
   "color": "#9e1b22",
   "moneda": "$",
-  "logo": "logo.svg",
-  "portada": "la-ronda.svg",
-  "portadaAlt": "Ilustración de la calle La Ronda de noche, con casas coloniales, balcones con flores y el letrero del Rincón Cuencano",
+  "logo": "logo.webp",
+  "portada": "portada-1600.webp",
+  "portadaMovil": "portada-900.webp",
+  "portadaAlt": "La calle La Ronda, en el Centro Histórico de Quito, al anochecer",
+  "logoPortada": "logo-portada.webp",
   "horario": "Lun a sáb · desde las 18:00",
   "direccion": "La Ronda, Centro Histórico de Quito",
-  "entrega": "En el local y para llevar",
+  "entrega": "Para llevar o para disfrutar aquí",
   "demo": true,
   "firma": true,
   "categorias": [
     {
       "nombre": "De la casa",
       "productos": [
-        { "nombre": "Chorizo cuencano", "descripcion": "Con papas, choclo y queso. El clásico de la casa", "precio": 6, "foto": "fotos/chorizo.jpg" },
-        { "nombre": "Mote sucio", "descripcion": "Mote revuelto en manteca de chancho con chicharrón", "precio": 4.5, "foto": "fotos/mote-sucio.jpg" },
-        { "nombre": "Mote pillo", "descripcion": "Mote con huevo, cebolla blanca y achiote", "precio": 4.5, "foto": "fotos/mote-pillo.jpg" },
-        { "nombre": "Fritada especial", "descripcion": "Chancho frito en su jugo, con tortilla de papa y curtido", "precio": 7.5, "foto": "fotos/fritada.jpg" }
+        {
+          "nombre": "Chorizo cuencano",
+          "descripcion": "Con papas, choclo y queso. El clásico de la casa",
+          "precio": 6,
+          "foto": "fotos/chorizo.webp",
+          "destacado": true
+        },
+        {
+          "nombre": "Mote sucio",
+          "descripcion": "Mote revuelto en manteca de chancho con chicharrón",
+          "precio": 4.5,
+          "foto": "fotos/mote-sucio.webp",
+          "destacado": true
+        },
+        {
+          "nombre": "Mote pillo",
+          "descripcion": "Mote con huevo, cebolla blanca y achiote",
+          "precio": 4.5,
+          "foto": "fotos/mote-pillo.webp"
+        },
+        {
+          "nombre": "Fritada especial",
+          "descripcion": "Chancho frito en su jugo, con tortilla de papa y curtido",
+          "precio": 7.5,
+          "foto": "fotos/fritada.webp",
+          "destacado": true
+        }
       ]
     },
     {
       "nombre": "Canelazos y bebidas",
       "productos": [
-        { "nombre": "Canelazo tradicional", "descripcion": "El original: agua de canela con naranjilla, bien calientito", "precio": 3, "foto": "fotos/canelazo.jpg" },
-        { "nombre": "Café pasado con quimbolito", "descripcion": "Café de chuspa recién pasado y un quimbolito", "precio": 2.75, "foto": "fotos/cafe-quimbolito.jpg" },
-        { "nombre": "Colada morada con guagua", "descripcion": "Colada de mora y frutas con guagua de pan (de temporada)", "precio": 3, "foto": "fotos/colada-morada.jpg" }
+        {
+          "nombre": "Canelazo tradicional",
+          "descripcion": "El original: agua de canela con naranjilla, bien calientito",
+          "precio": 3,
+          "foto": "fotos/canelazo.webp",
+          "destacado": true
+        },
+        {
+          "nombre": "Café pasado con quimbolito",
+          "descripcion": "Café de chuspa recién pasado y un quimbolito",
+          "precio": 2.75,
+          "foto": "fotos/cafe-quimbolito.webp"
+        },
+        {
+          "nombre": "Colada morada con guagua",
+          "descripcion": "Colada de mora y frutas con guagua de pan (de temporada)",
+          "precio": 3,
+          "foto": "fotos/colada-morada.webp"
+        }
       ]
     },
     {
       "nombre": "Más platos típicos",
       "productos": [
-        { "nombre": "Hornado", "descripcion": "Chancho al horno con mote, llapingachos y su agrio", "precio": 7.5, "foto": "fotos/hornado.jpg" },
-        { "nombre": "Llapingachos", "descripcion": "Tortillas de papa con queso, huevo y ensalada", "precio": 5.5, "foto": "fotos/llapingachos.jpg" },
-        { "nombre": "Cuy asado (medio)", "descripcion": "Asado al carbón, con papas y salsa de maní", "precio": 14, "foto": "fotos/cuy.jpg" },
-        { "nombre": "Caldo de gallina criolla", "descripcion": "Presa de gallina de campo, papa y culantro", "precio": 4.5, "foto": "fotos/caldo-gallina.jpg" },
-        { "nombre": "Locro de papa", "descripcion": "Papa, queso fresco y aguacate", "precio": 3.5, "foto": "fotos/locro.jpg" },
-        { "nombre": "Quimbolitos (2)", "descripcion": "Dulces al vapor en hoja de achira, con pasas", "precio": 2.25, "foto": "fotos/quimbolitos.jpg" }
+        {
+          "nombre": "Hornado",
+          "descripcion": "Chancho al horno con mote, llapingachos y su agrio",
+          "precio": 7.5,
+          "foto": "fotos/hornado.webp"
+        },
+        {
+          "nombre": "Llapingachos",
+          "descripcion": "Tortillas de papa con queso, huevo y ensalada",
+          "precio": 5.5,
+          "foto": "fotos/llapingachos.webp"
+        },
+        {
+          "nombre": "Cuy asado (medio)",
+          "descripcion": "Asado al carbón, con papas y salsa de maní",
+          "precio": 14,
+          "foto": "fotos/cuy.webp"
+        },
+        {
+          "nombre": "Caldo de gallina criolla",
+          "descripcion": "Presa de gallina de campo, papa y culantro",
+          "precio": 4.5,
+          "foto": "fotos/caldo-gallina.webp"
+        },
+        {
+          "nombre": "Locro de papa",
+          "descripcion": "Papa, queso fresco y aguacate",
+          "precio": 3.5,
+          "foto": "fotos/locro.webp"
+        },
+        {
+          "nombre": "Quimbolitos (2)",
+          "descripcion": "Dulces al vapor en hoja de achira, con pasas",
+          "precio": 2.25,
+          "foto": "fotos/quimbolitos.webp"
+        }
       ]
     }
+  ],
+  "opcionesEntrega": [
+    "Para llevar",
+    "Para comer en el local"
   ]
 }

@@ -1,9 +1,15 @@
 /* Plantilla de catálogos digitales · Asiria
    1) Lee datos.json de la carpeta del negocio.
-   2) Dibuja categorías y productos.
+   2) Dibuja la portada, los favoritos, las categorías y los productos.
    3) Lleva el pedido y arma el mensaje de WhatsApp.
    Todo el texto del negocio se inserta con textContent (nunca como HTML),
-   así un dato mal escrito no puede romper ni "inyectar" nada en la página. */
+   así un dato mal escrito no puede romper ni "inyectar" nada en la página.
+
+   Campos opcionales de datos.json:
+   portada / portadaMovil / portadaAlt  foto de fondo de la cabecera
+   logoPortada                           logo ancho que reemplaza al nombre escrito
+   opcionesEntrega                       p. ej. ["Para llevar", "Delivery"]
+   destacado: true (en un producto)      aparece en "Los favoritos de la casa" */
 (function () {
   'use strict';
 
@@ -11,8 +17,9 @@
   const el = (tag, props = {}, ...hijos) => {
     const n = document.createElement(tag);
     Object.entries(props).forEach(([k, v]) => {
+      if (v === undefined || v === null) return;
       if (k === 'texto') n.textContent = v;
-      else if (k.startsWith('aria') || k.startsWith('data') || k === 'for' || k === 'role') n.setAttribute(k.replace(/[A-Z]/g, m => '-' + m.toLowerCase()), v);
+      else if (k.startsWith('aria') || k.startsWith('data') || k === 'role') n.setAttribute(k.replace(/[A-Z]/g, m => '-' + m.toLowerCase()), v);
       else n[k] = v;
     });
     hijos.flat().forEach(h => h && n.append(h));
@@ -20,19 +27,22 @@
   };
 
   let datos, moneda = 'S/';
-  const pedido = new Map();          // id de producto -> cantidad
-  const productos = new Map();       // id -> producto
+  const pedido = new Map();     // id de producto -> cantidad
+  const productos = new Map();  // id -> producto
+  const vistas = new Map();     // id -> funciones que refrescan cada control de ese producto
   let filtroCategoria = 'todas';
   let filtroTexto = '';
   const clave = 'pedido:' + location.pathname;
 
   const dinero = n => `${moneda} ${n.toFixed(2)}`;
+  const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function guardar() {
     try { localStorage.setItem(clave, JSON.stringify([...pedido])); } catch (e) { /* sin almacenamiento: no pasa nada */ }
   }
   function recuperar() {
-    try { (JSON.parse(localStorage.getItem(clave)) || []).forEach(([id, c]) => productos.has(id) && pedido.set(id, c)); } catch (e) { /* ignorar */ }
+    try { (JSON.parse(localStorage.getItem(clave)) || []).forEach(([id, c]) => productos.has(id) && c > 0 && pedido.set(id, c)); } catch (e) { /* ignorar */ }
   }
 
   async function iniciar() {
@@ -40,13 +50,13 @@
       const r = await fetch('datos.json', { cache: 'no-cache' });
       datos = await r.json();
     } catch (e) {
-      $('#contenido').append(el('p', { className: 'vacio', texto: 'No pudimos cargar el catálogo. Intenta de nuevo en unos segundos.' }));
+      $('#productos').append(el('p', { className: 'vacio', texto: 'No pudimos cargar el catálogo. Intenta de nuevo en unos segundos.' }));
       return;
     }
     moneda = datos.moneda || 'S/';
     if (datos.color) document.documentElement.style.setProperty('--marca', datos.color);
     document.title = `${datos.negocio} · Catálogo`;
-    const meta = document.querySelector('meta[name="description"]');
+    const meta = $('meta[name="description"]');
     if (meta) meta.content = `${datos.negocio}: ${datos.descripcion || 'catálogo digital'}. Pide por WhatsApp.`;
 
     datos.categorias.forEach((cat, ci) => cat.productos.forEach((p, pi) => {
@@ -54,91 +64,152 @@
       productos.set(id, { ...p, id, categoria: cat.nombre });
     }));
 
-    pintarCabecera();
-    pintarChips();
     recuperar();
+    pintarPortada();
+    pintarChips();
+    pintarEntrega();
+    pintarDestacados();
     pintarProductos();
     actualizarBarra();
   }
 
-  function pintarCabecera() {
-    if (datos.demo) {
-      const aviso = $('#aviso-demo');
-      aviso.hidden = false;
-    }
+  function pintarPortada() {
+    if (datos.demo) $('#aviso-demo').hidden = false;
     // Plan Pro: "firma": false oculta "Hecho por Asiria" (catálogo de marca blanca)
     if (datos.firma === false) $('#firma').hidden = true;
-    // Imagen de portada opcional ("portada" en datos.json), encima del nombre
+
     if (datos.portada) {
-      const cab = $('.cabecera');
-      cab.classList.add('con-portada');
-      cab.prepend(el('img', { className: 'portada', src: datos.portada, alt: datos.portadaAlt || '', width: 1200, height: 560 }));
+      const img = el('img', { className: 'portada__foto', src: datos.portada, alt: datos.portadaAlt || '', width: 1600, height: 1000 });
+      if (datos.portadaMovil) {
+        img.srcset = `${datos.portadaMovil} 900w, ${datos.portada} 1600w`;
+        img.sizes = '100vw';
+      }
+      const portada = $('#portada');
+      portada.classList.add('portada--foto');
+      portada.prepend(img);
     }
+
     const logo = $('#logo-negocio');
-    if (datos.logo) logo.append(el('img', { src: datos.logo, alt: '' }));
+    if (datos.logoPortada) logo.hidden = true; // el logo ancho ya lleva la marca
+    else if (datos.logo) logo.append(el('img', { src: datos.logo, alt: '', width: 96, height: 96 }));
     else logo.textContent = datos.negocio.trim().charAt(0).toUpperCase();
-    $('#nombre-negocio').textContent = datos.negocio;
+
+    const h1 = $('#nombre-negocio');
+    h1.textContent = '';
+    if (datos.logoPortada) h1.append(el('img', { className: 'logo-portada', src: datos.logoPortada, alt: datos.negocio }));
+    else h1.textContent = datos.negocio;
     $('#descripcion-negocio').textContent = datos.descripcion || '';
+
     const info = $('#datos-negocio');
-    [datos.horario && '🕒 ' + datos.horario, datos.direccion && '📍 ' + datos.direccion, datos.entrega && '🛵 ' + datos.entrega]
-      .filter(Boolean).forEach(t => info.append(el('span', { texto: t })));
+    [['🕒', datos.horario], ['📍', datos.direccion], ['🛍️', datos.entrega]]
+      .filter(([, t]) => t)
+      .forEach(([icono, t]) => info.append(el('li', {}, el('span', { ariaHidden: 'true', texto: icono }), el('span', { texto: t }))));
   }
 
   function pintarChips() {
     const chips = $('#chips');
-    const nombres = ['todas', ...datos.categorias.map(c => c.nombre)];
-    nombres.forEach(n => {
+    ['todas', ...datos.categorias.map(c => c.nombre)].forEach(n => {
       const b = el('button', { type: 'button', className: 'chip', texto: n === 'todas' ? 'Todo' : n, ariaPressed: String(n === filtroCategoria) });
       b.addEventListener('click', () => {
         filtroCategoria = n;
         chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
         pintarProductos();
+        const arriba = $('#contenido').getBoundingClientRect().top + scrollY - $('.herramientas').offsetHeight;
+        if (scrollY > arriba) scrollTo({ top: arriba, behavior: quieto() ? 'auto' : 'smooth' });
       });
       chips.append(b);
     });
-    $('#buscador').addEventListener('input', e => { filtroTexto = e.target.value.trim().toLowerCase(); pintarProductos(); });
+    $('#buscador').addEventListener('input', e => { filtroTexto = normalizar(e.target.value.trim()); pintarProductos(); });
+  }
+
+  function pintarEntrega() {
+    const opciones = Array.isArray(datos.opcionesEntrega) && datos.opcionesEntrega.length ? datos.opcionesEntrega : ['Recojo en local', 'Delivery'];
+    const cont = $('#opciones-entrega');
+    opciones.forEach((o, i) => {
+      const input = el('input', { type: 'radio', name: 'entrega', value: o, checked: i === 0 });
+      input.addEventListener('change', actualizarEnlace);
+      cont.append(el('label', {}, input, el('span', { texto: o })));
+    });
+  }
+
+  // Control de cantidad: botón "+" que se convierte en − n +
+  function control(p, fijo) {
+    const agregar = el('button', { type: 'button', className: 'agregar', ariaLabel: `Agregar ${p.nombre}` }, el('span', { ariaHidden: 'true', texto: '+' }));
+    const menos = el('button', { type: 'button', className: 'paso', ariaLabel: `Quitar un ${p.nombre}`, texto: '−' });
+    const salida = el('output', { texto: '0' });
+    const mas = el('button', { type: 'button', className: 'paso', ariaLabel: `Agregar otro ${p.nombre}`, texto: '+' });
+    const pasos = el('div', { className: 'pasos' }, menos, salida, mas);
+
+    const refrescar = () => {
+      const n = pedido.get(p.id) || 0;
+      salida.textContent = String(n);
+      agregar.hidden = n > 0;
+      pasos.hidden = n === 0;
+    };
+    refrescar.fijo = !!fijo; // los del carrusel no se rehacen al filtrar
+    const cambiar = (d, foco) => {
+      const n = Math.max(0, (pedido.get(p.id) || 0) + d);
+      n ? pedido.set(p.id, n) : pedido.delete(p.id);
+      guardar();
+      vistas.get(p.id).forEach(f => f());
+      actualizarBarra();
+      if (foco) (n ? mas : agregar).focus();
+    };
+    agregar.addEventListener('click', () => cambiar(+1, true));
+    mas.addEventListener('click', () => cambiar(+1));
+    menos.addEventListener('click', () => cambiar(-1, (pedido.get(p.id) || 0) === 1));
+
+    if (!vistas.has(p.id)) vistas.set(p.id, new Set());
+    vistas.get(p.id).add(refrescar);
+    refrescar();
+    return el('div', { className: 'cantidad' }, agregar, pasos);
+  }
+
+  function foto(p, clase) {
+    return el('div', { className: clase },
+      p.foto ? el('img', { src: p.foto, alt: '', loading: 'lazy', decoding: 'async', width: 520, height: 520 })
+             : el('span', { className: 'sin-foto', ariaHidden: 'true', texto: p.nombre.charAt(0) }));
   }
 
   function tarjeta(p) {
-    const cant = pedido.get(p.id) || 0;
-    const salida = el('output', { texto: String(cant), ariaLive: 'polite' });
-    const menos = el('button', { type: 'button', className: 'btn-circulo menos', texto: '−', ariaLabel: `Quitar un ${p.nombre}` });
-    const mas = el('button', { type: 'button', className: 'btn-circulo', texto: '+', ariaLabel: `Agregar un ${p.nombre}` });
-    menos.hidden = cant === 0; salida.hidden = cant === 0;
-    const cambiar = d => {
-      const n = Math.max(0, (pedido.get(p.id) || 0) + d);
-      n ? pedido.set(p.id, n) : pedido.delete(p.id);
-      salida.textContent = String(n);
-      menos.hidden = n === 0; salida.hidden = n === 0;
-      guardar(); actualizarBarra();
-    };
-    menos.addEventListener('click', () => cambiar(-1));
-    mas.addEventListener('click', () => cambiar(+1));
     return el('article', { className: 'producto' },
-      el('img', { src: p.foto || '', alt: p.foto ? `Foto de ${p.nombre}` : '', loading: 'lazy', width: 88, height: 88 }),
-      el('div', { className: 'info' },
+      foto(p, 'producto__foto'),
+      el('h3', { texto: p.nombre }),
+      p.descripcion ? el('p', { className: 'producto__desc', texto: p.descripcion }) : null,
+      el('div', { className: 'producto__pie' }, el('span', { className: 'precio', texto: dinero(p.precio) }), control(p)));
+  }
+
+  function pintarDestacados() {
+    const lista = [...productos.values()].filter(p => p.destacado);
+    if (!lista.length) return;
+    const carrusel = $('#carrusel');
+    lista.forEach(p => carrusel.append(el('article', { className: 'favorito' },
+      foto(p, 'favorito__foto'),
+      el('div', { className: 'favorito__info' },
         el('h3', { texto: p.nombre }),
         p.descripcion ? el('p', { texto: p.descripcion }) : null,
-        el('span', { className: 'precio', texto: dinero(p.precio) })),
-      el('div', { className: 'cantidad' }, menos, salida, mas));
+        el('div', { className: 'producto__pie' }, el('span', { className: 'precio', texto: dinero(p.precio) }), control(p, true))))));
+    $('#destacados').hidden = false;
   }
 
   function pintarProductos() {
-    const cont = $('#contenido');
+    // Las tarjetas de la grilla se rehacen: olvidamos sus controles viejos
+    vistas.forEach(set => set.forEach(f => { if (!f.fijo) set.delete(f); }));
+    const cont = $('#productos');
     cont.textContent = '';
+    $('#destacados').classList.toggle('oculta', filtroCategoria !== 'todas' || !!filtroTexto);
     let hay = 0;
     datos.categorias.forEach((cat, ci) => {
       if (filtroCategoria !== 'todas' && filtroCategoria !== cat.nombre) return;
-      const lista = el('div', { className: 'lista' });
+      const grilla = el('div', { className: 'grilla' });
       cat.productos.forEach((p, pi) => {
-        const texto = (p.nombre + ' ' + (p.descripcion || '')).toLowerCase();
-        if (filtroTexto && !texto.includes(filtroTexto)) return;
-        lista.append(tarjeta(productos.get(`${ci}-${pi}`)));
+        if (filtroTexto && !normalizar(p.nombre + ' ' + (p.descripcion || '')).includes(filtroTexto)) return;
+        grilla.append(tarjeta(productos.get(`${ci}-${pi}`)));
         hay++;
       });
-      if (lista.children.length) cont.append(el('section', { className: 'seccion' }, el('h2', { texto: cat.nombre }), lista));
+      if (grilla.children.length) cont.append(el('section', { className: 'categoria' }, el('h2', { texto: cat.nombre }), grilla));
     });
-    if (!hay) cont.append(el('p', { className: 'vacio', texto: 'No encontramos productos con esa búsqueda.' }));
+    if (!hay) cont.append(el('p', { className: 'vacio', texto: 'No encontramos nada con esa búsqueda. Prueba con otra palabra.' }));
   }
 
   function resumen() {
@@ -154,11 +225,10 @@
 
   function actualizarBarra() {
     const { unidades, total } = resumen();
-    const btn = $('#ver-pedido');
-    btn.disabled = unidades === 0;
-    $('#barra-texto').textContent = unidades ? `Ver pedido (${unidades})` : 'Elige tus productos';
+    $('#ver-pedido').disabled = unidades === 0;
+    $('#barra-cuenta').textContent = String(unidades);
     $('#barra-total').textContent = unidades ? dinero(total) : '';
-    $('#estado-pedido').textContent = unidades ? `Pedido: ${unidades} productos, total ${dinero(total)}` : '';
+    $('#estado-pedido').textContent = unidades ? `Tu pedido: ${unidades} ${unidades === 1 ? 'producto' : 'productos'}, total ${dinero(total)}` : '';
   }
 
   function abrirPedido() {
@@ -172,18 +242,20 @@
   }
 
   function actualizarEnlace() {
+    if (!datos) return;
     const { total, lineas } = resumen();
     const nombre = $('#cliente').value.trim();
-    const entrega = (document.querySelector('input[name="entrega"]:checked') || {}).value || 'Recojo en local';
+    const entrega = ($('input[name="entrega"]:checked') || {}).value || '';
     const direccion = $('#direccion').value.trim();
     const notas = $('#notas').value.trim();
-    $('#campo-direccion').hidden = entrega !== 'Delivery';
+    const esDelivery = /delivery/i.test(entrega);
+    $('#campo-direccion').hidden = !esDelivery;
 
-    const partes = [];
-    partes.push(`${datos.demo ? '[DEMO] ' : ''}Hola ${datos.negocio} 👋, quiero hacer este pedido:`, '');
+    const partes = [`${datos.demo ? '[EJEMPLO] ' : ''}Hola ${datos.negocio} 👋, quiero hacer este pedido:`, ''];
     lineas.forEach(({ p, c }) => partes.push(`• ${c} × ${p.nombre} — ${dinero(c * p.precio)}`));
-    partes.push('', `*Total: ${dinero(total)}*`, `Entrega: ${entrega}`);
-    if (entrega === 'Delivery' && direccion) partes.push(`Dirección: ${direccion}`);
+    partes.push('', `*Total: ${dinero(total)}*`);
+    if (entrega) partes.push(`Entrega: ${entrega}`);
+    if (esDelivery && direccion) partes.push(`Dirección: ${direccion}`);
     if (nombre) partes.push(`Nombre: ${nombre}`);
     if (notas) partes.push(`Notas: ${notas}`);
     const numero = String(datos.whatsapp).replace(/\D/g, '');
@@ -195,7 +267,6 @@
     $('#cerrar').addEventListener('click', () => $('#ventana').close());
     $('#ventana').addEventListener('click', e => { if (e.target.id === 'ventana') e.target.close(); });
     ['#cliente', '#direccion', '#notas'].forEach(s => $(s).addEventListener('input', actualizarEnlace));
-    document.querySelectorAll('input[name="entrega"]').forEach(r => r.addEventListener('change', actualizarEnlace));
     iniciar();
   });
 })();
