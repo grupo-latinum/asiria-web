@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Abriendo WhatsApp…</title>
+<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#1a2558;color:#fff;text-align:center;padding:1rem}a{color:#f0a463;font-weight:600}</style>
+</head>
+<body>
+<main><p>Abriendo WhatsApp…</p><p><a id="ir" href="https://wa.me/51958736378">Toca aquí si no se abre solo</a></p></main>
+<script>
+// Enlace corto para la base de prospectos: /w/?t=NUMERO&n=NOMBRE
+// Excel no abre enlaces de más de 255 caracteres, por eso el mensaje se arma aquí.
+(() => {
+  const q = new URLSearchParams(location.search);
+  const tel = (q.get('t') || '').replace(/\D/g, '');
+  if (!/^\d{8,15}$/.test(tel)) return;
+  const nombre = (q.get('n') || '').trim().slice(0, 80);
+  const msg = `Hola, ¿qué tal? ${nombre ? `Vi ${nombre} y me encantó lo que ofrecen. ` : ''}`
+    + 'Trabajo en Asiria: armamos cartas digitales donde sus clientes ven todo con foto y precio y les mandan el pedido listo por WhatsApp. '
+    + 'Le dejo una demo para que la pruebe desde su celular: https://asiria.pages.dev/c/el-rincon-cuencano/ '
+    + 'Si le gusta, le muestro cómo quedaría la suya, sin compromiso.';
+  const url = `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('ir').href = url;
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
