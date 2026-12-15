@@ -73,3 +73,39 @@
     if (anio) anio.textContent = new Date().getFullYear();
   });
 })();
+
+// ===== Precio en la moneda de cada país =====
+// Montos redondeados a mano (no es un tipo de cambio en vivo). Revisar cada cierto tiempo.
+(() => {
+  const sel = document.getElementById('moneda');
+  if (!sel) return;
+  const PRECIOS = {
+    USD: { s: 'US$', antes: '55', ahora: '22' },
+    PEN: { s: 'S/', antes: '200', ahora: '80' },
+    MXN: { s: 'MX$', antes: '990', ahora: '399' },
+    COP: { s: 'COP', antes: '219.000', ahora: '89.000' },
+    CLP: { s: 'CLP', antes: '52.990', ahora: '20.990' },
+    BOB: { s: 'Bs', antes: '380', ahora: '150' }
+  };
+  const ZONAS = { 'America/Lima': 'PEN', 'America/Mexico_City': 'MXN', 'America/Monterrey': 'MXN', 'America/Cancun': 'MXN', 'America/Tijuana': 'MXN', 'America/Merida': 'MXN', 'America/Chihuahua': 'MXN', 'America/Hermosillo': 'MXN', 'America/Mazatlan': 'MXN', 'America/Bogota': 'COP', 'America/Santiago': 'CLP', 'America/Punta_Arenas': 'CLP', 'America/La_Paz': 'BOB' };
+  const pintar = c => {
+    const p = PRECIOS[c] || PRECIOS.USD;
+    document.getElementById('precio-antes').textContent = `${p.s} ${p.antes}`;
+    document.getElementById('precio-simbolo').textContent = p.s;
+    document.getElementById('precio-monto').textContent = p.ahora;
+    const aprox = document.getElementById('precio-aprox');
+    aprox.hidden = c === 'USD';
+    aprox.textContent = `Equivale a unos US$ ${PRECIOS.USD.ahora}`;
+    const texto = `Hola Asiria, quiero mi catálogo digital de la promo (${p.s} ${p.ahora})`;
+    document.getElementById('precio-wa').href = 'https://wa.me/51958736378?text=' + encodeURIComponent(texto);
+  };
+  let inicial = 'USD';
+  try { inicial = localStorage.getItem('asiria:moneda') || ZONAS[Intl.DateTimeFormat().resolvedOptions().timeZone] || 'USD'; } catch (e) { /* usar dólares */ }
+  if (!PRECIOS[inicial]) inicial = 'USD';
+  sel.value = inicial;
+  pintar(inicial);
+  sel.addEventListener('change', () => {
+    pintar(sel.value);
+    try { localStorage.setItem('asiria:moneda', sel.value); } catch (e) { /* sin almacenamiento */ }
+  });
+})();

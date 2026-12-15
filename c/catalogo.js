@@ -30,7 +30,7 @@
     return n;
   };
 
-  let datos, moneda = 'S/';
+  let datos, moneda = 'US$';
   const pedido = new Map();     // id de producto -> cantidad
   const productos = new Map();  // id -> producto
   const vistas = new Map();     // id -> funciones que refrescan cada control de ese producto
@@ -58,7 +58,7 @@
       $('#productos').append(el('p', { className: 'vacio', texto: 'No pudimos cargar el catálogo. Intenta de nuevo en unos segundos.' }));
       return;
     }
-    moneda = datos.moneda || 'S/';
+    moneda = datos.moneda || 'US$';
     if (datos.color) document.documentElement.style.setProperty('--marca', datos.color);
     if (datos.acento) document.documentElement.style.setProperty('--acento', datos.acento);
     document.title = `${datos.negocio} · Menú y pedidos`;

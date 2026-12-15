@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asiria · Tu catálogo digital con pedido a WhatsApp</title>
-<meta name="description" content="Armamos la carta digital de tu negocio: tus clientes ven tus productos con foto y precio y te mandan el pedido listo por WhatsApp. S/ 80 con dominio .com gratis el primer año.">
+<meta name="description" content="Armamos la carta digital de tu negocio: tus clientes ven tus productos con foto y precio y te mandan el pedido listo por WhatsApp. Promo de fin de año: US$ 22 con dominio .com gratis el primer año.">
 <meta name="theme-color" content="#1a2558">
 <meta property="og:title" content="Asiria · Tu catálogo digital con pedidos a WhatsApp">
-<meta property="og:description" content="Para negocios de toda Latinoamérica. Promo de fin de año: S/ 80 (aprox. US$ 22) con tu dominio .com gratis el primer año.">
+<meta property="og:description" content="Para negocios de toda Latinoamérica. Promo de fin de año: US$ 22 (S/ 80) con tu dominio .com gratis el primer año.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/sitio.css?v=6">
+<link rel="stylesheet" href="/css/sitio.css?v=7">
 <script>
   // Aplica las preferencias de accesibilidad antes de pintar la página
   try {
@@ -26,7 +26,7 @@
     ['contrast', 'links', 'motion', 'spacing'].forEach(k => { if (a[k]) h.dataset[k] = 'on'; });
   } catch (e) {}
 </script>
-<script src="/js/sitio.js?v=4" defer></script>
+<script src="/js/sitio.js?v=5" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -98,12 +98,12 @@
         </p>
         <p class="hero__bajada">Tu carta con fotos y precios, y el pedido llegando ordenadito a tu WhatsApp. Sin apps, sin comisiones y desde cualquier país de Latinoamérica.</p>
         <div class="hero__botones">
-          <a class="btn btn--wa btn--grande" href="https://wa.me/51958736378?text=Hola%20Asiria%2C%20quiero%20mi%20cat%C3%A1logo%20digital%20de%20S%2F%2080"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero mi catálogo</a>
+          <a class="btn btn--wa btn--grande" href="https://wa.me/51958736378?text=Hola%20Asiria%2C%20quiero%20mi%20cat%C3%A1logo%20digital"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero mi catálogo</a>
           <a class="btn btn--linea btn--grande" href="#demo">Ver la demo</a>
         </div>
       </div>
       <div class="hero__visual" aria-hidden="true">
-        <div class="burbuja burbuja--1"><b>Nuevo pedido</b><span>3 × Chorizo cuencano · $ 18.00</span></div>
+        <div class="burbuja burbuja--1"><b>Nuevo pedido</b><span>3 × Chorizo cuencano · US$ 18.00</span></div>
         <div class="burbuja burbuja--2"><svg><use href="#i-wa"/></svg><span>Listo para enviar</span></div>
         <div class="telefono telefono--hero">
           <img src="/img/catalogo-rincon-v4.jpg" alt="" width="600" height="1302">
@@ -209,10 +209,21 @@
           </ul>
         </div>
         <div class="promo__precio">
-          <p class="promo__antes"><span class="oculto">Precio regular:</span><s>S/ 200</s></p>
-          <p class="promo__monto"><span class="oculto">Precio de promoción:</span><span aria-hidden="true">S/</span><span class="oculto">S/</span>80</p>
-          <p class="promo__desde">Pago único · aprox. US$ 22</p>
-          <a class="btn btn--wa btn--grande" href="https://wa.me/51958736378?text=Hola%20Asiria%2C%20quiero%20mi%20cat%C3%A1logo%20digital%20de%20S%2F%2080"><svg aria-hidden="true"><use href="#i-wa"/></svg>Aprovechar la promo</a>
+          <label class="moneda" for="moneda"><span>Ver precio en</span>
+            <select id="moneda">
+              <option value="USD">Dólares (US$)</option>
+              <option value="PEN">Soles (S/)</option>
+              <option value="MXN">Pesos mexicanos (MX$)</option>
+              <option value="COP">Pesos colombianos (COP)</option>
+              <option value="CLP">Pesos chilenos (CLP)</option>
+              <option value="BOB">Bolivianos (Bs)</option>
+            </select>
+          </label>
+          <p class="promo__antes"><span class="oculto">Precio regular:</span><s id="precio-antes">US$ 55</s></p>
+          <p class="promo__monto" aria-live="polite"><span class="oculto">Precio de promoción:</span><span id="precio-simbolo">US$</span><span id="precio-monto">22</span></p>
+          <p class="promo__desde">Pago único</p>
+          <p class="promo__aprox" id="precio-aprox" hidden></p>
+          <a class="btn btn--wa btn--grande" id="precio-wa" href="https://wa.me/51958736378?text=Hola%20Asiria%2C%20quiero%20mi%20cat%C3%A1logo%20digital%20de%20la%20promo%20(US%24%2022)"><svg aria-hidden="true"><use href="#i-wa"/></svg>Aprovechar la promo</a>
           <p class="promo__nota">Desde el segundo año, solo renuevas tu dominio. Te avisamos con tiempo.</p>
         </div>
       </div>

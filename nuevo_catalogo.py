@@ -38,7 +38,7 @@ def main():
         'descripcion': 'Qué vende, en una línea',
         'whatsapp': '519XXXXXXXX',
         'color': '#1a2558',
-        'moneda': 'S/',
+        'moneda': 'US$',
         'logo': '',
         'horario': 'Lun a sáb · 9:00 a 18:00',
         'direccion': 'Chiclayo',
